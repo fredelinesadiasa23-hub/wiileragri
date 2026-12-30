@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#174b35" />
+  <meta name="description" content="AgriLearn Hub is a free learning companion for BS Agriculture students, from first year to fourth year." />
+  <title>willeragri web Hub| Learn Agriculture</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="AgriLearn Hub home">
+        <span class="brand-mark">🌱</span>
+        <span class="brand-copy"><strong>Willerargri</strong><small>HUB</small></span>
+      </a>
+      <div class="side-label">LEARNING SPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Dashboard</button>
+        <button class="nav-link" data-view="curriculum"><span>▤</span> Year-level lessons</button>
+        <button class="nav-link" data-view="crops"><span>♧</span> Crop explorer</button>
+        <button class="nav-link" data-view="rice"><span>⌁</span> Rice farming guide</button>
+        <button class="nav-link" data-view="glossary"><span>Ａ</span> Agri glossary</button>
+        <button class="nav-link" data-view="quiz"><span>✓</span> Practice quizzes</button>
+      </nav>
+      <div class="sidebar-card">
+        <div class="mini-sun">☀️</div>
+        <strong>Keep growing!</strong>
+        <p>Small lessons today can build big ideas for tomorrow.</p>
+        <button class="text-button" data-view="curriculum">Explore lessons <span>→</span></button>
+      </div>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> Free student learning hub
+        <small>Version 1.0 · Starter library</small>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>AgriLearn Hub</span><i>/</i><strong id="pageCrumb">Dashboard</strong></div>
+        <div class="top-actions">
+          <label class="search-box" for="globalSearch"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search lessons, crops, terms..." autocomplete="off" /><kbd>Enter</kbd></label>
+          <button class="avatar" title="Student space">S</button>
+        </div>
+      </header>
+
+      <div class="search-results hidden" id="searchResults"></div>
+
+      <section class="view active" id="view-home">
+        <div class="welcome-row">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR AGRICULTURE LEARNING SPACE</div>
+            <h1>Learn today.<br /><em>Grow tomorrow.</em></h1>
+            <p class="hero-sub">A learning companion for BS Agriculture students — from foundational concepts to advanced field applications.</p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-view="curriculum">Explore lessons <span>→</span></button>
+              <button class="btn btn-quiet" data-view="quiz">Take a quick quiz <span>↗</span></button>
+            </div>
+          </div>
+          <div class="hero-art" aria-label="Illustration of growing crops">
+            <div class="art-sun"></div><div class="art-cloud cloud-one"></div><div class="art-cloud cloud-two"></div>
+            <div class="hill hill-back"></div><div class="hill hill-front"></div>
+            <div class="crop-row row-one"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="crop-row row-two"><i></i><i></i><i></i><i></i></div>
+            <div class="art-caption"><span>🌾</span><div><b>Knowledge in every season</b><small>Learn · Practice · Apply</small></div></div>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-icon green">▤</span><div><strong id="statLessons">30+</strong><small>Learning topics</small></div></div>
+          <div class="stat-card"><span class="stat-icon yellow">♧</span><div><strong>5</strong><small>Crop profiles</small></div></div>
+          <div class="stat-card"><span class="stat-icon blue">✓</span><div><strong id="statCompleted">0</strong><small>Lessons completed</small></div></div>
+          <div class="stat-card"><span class="stat-icon peach">✦</span><div><strong id="statBestScore">—</strong><small>Best quiz score</small></div></div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">FOLLOW YOUR JOURNEY</div><h2>Explore by year level</h2><p>Start with your current year, or review lessons from another level.</p></div>
+          <button class="plain-link" data-view="curriculum">View all lessons <span>→</span></button>
+        </div>
+        <div class="year-grid" id="homeYearGrid">
+          <button class="year-card year-one" data-year="1"><span class="year-number">01</span><span class="year-emoji">🌱</span><strong>1st Year</strong><small>Build your foundations</small><span class="year-arrow">↗</span></button>
+          <button class="year-card year-two" data-year="2"><span class="year-number">02</span><span class="year-emoji">🌿</span><strong>2nd Year</strong><small>Connect science and practice</small><span class="year-arrow">↗</span></button>
+          <button class="year-card year-three" data-year="3"><span class="year-number">03</span><span class="year-emoji">🌾</span><strong>3rd Year</strong><small>Explore advanced applications</small><span class="year-arrow">↗</span></button>
+          <button class="year-card year-four" data-year="4"><span class="year-number">04</span><span class="year-emoji">🌳</span><strong>4th Year</strong><small>Prepare for professional work</small><span class="year-arrow">↗</span></button>
+        </div>
+
+        <div class="lower-grid">
+          <div class="panel featured-panel">
+            <div class="panel-top"><div><div class="eyebrow">FEATURED LEARNING PATH</div><h3>Rice production basics</h3></div><span class="pill">Field guide</span></div>
+            <p>Follow the major stages of rice production, from field preparation to harvest and postharvest handling.</p>
+            <div class="path-steps"><span>01 · Prepare</span><span>02 · Plant</span><span>03 · Manage</span><span>04 · Harvest</span></div>
+            <button class="btn btn-primary btn-small" data-view="rice">Open rice guide <span>→</span></button>
+          </div>
+          <div class="panel progress-panel">
+            <div class="eyebrow">YOUR LEARNING PROGRESS</div><h3>Every topic counts.</h3>
+            <div class="progress-number"><strong id="progressCount">0</strong><span> completed</span></div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+            <p id="progressMessage">Open a lesson and mark it complete to track your learning.</p>
+            <button class="plain-link" data-view="curriculum">Continue learning <span>→</span></button>
+          </div>
+        </div>
+        <footer class="content-footer">Built for curious agriculture learners. <span>Learn responsibly · Verify local recommendations with your instructor or agricultural office.</span></footer>
+      </section>
+
+      <section class="view" id="view-curriculum">
+        <div class="page-intro"><div><div class="eyebrow">THE BS AGRICULTURE JOURNEY</div><h1>Year-level <em>lessons</em></h1><p>Explore core agriculture subjects and learning notes arranged by a sample four-year pathway.</p></div><div class="intro-bubble">📚</div></div>
+        <div class="notice"><span>ⓘ</span><p><strong>Curriculum note:</strong> This is a learning guide, not an official class schedule. CHED allows colleges and universities to arrange courses based on their approved curriculum and specialization. Check your school's prospectus for the exact subject sequence.</p></div>
+        <div class="filter-row"><div class="year-tabs" id="yearTabs"><button class="year-tab active" data-filter-year="all">All years</button><button class="year-tab" data-filter-year="1">1st year</button><button class="year-tab" data-filter-year="2">2nd year</button><button class="year-tab" data-filter-year="3">3rd year</button><button class="year-tab" data-filter-year="4">4th year</button></div><span class="result-count" id="lessonCount"></span></div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+
+      <section class="view" id="view-crops">
+        <div class="page-intro"><div><div class="eyebrow">PLANT KNOWLEDGE LIBRARY</div><h1>Crop <em>explorer</em></h1><p>Get to know important Philippine crops, their uses, growing conditions, and basic management considerations.</p></div><div class="intro-bubble">🌽</div></div>
+        <div class="crop-grid" id="cropGrid"></div>
+        <div class="panel crop-tip"><span class="tip-icon">💡</span><div><strong>Field reminder</strong><p>Crop recommendations depend on variety, season, soil, water, and local conditions. Use these profiles as learning notes and consult local agricultural experts before applying farm practices.</p></div></div>
+      </section>
+
+      <section class="view" id="view-rice">
+        <div class="page-intro"><div><div class="eyebrow">CROP PRODUCTION FIELD GUIDE</div><h1>Rice farming <em>guide</em></h1><p>A simplified learning pathway covering common stages in lowland rice production.</p></div><div class="intro-bubble">🌾</div></div>
+        <div class="rice-banner"><div><span class="banner-label">FROM FIELD PREPARATION TO HARVEST</span><h2>Understand the rice crop cycle.</h2><p>Tap each stage to read the learning notes and important reminders.</p></div><div class="rice-big-emoji">🌾</div></div>
+        <div class="timeline" id="riceTimeline"></div>
+        <div class="notice notice-warm"><span>⚠</span><p>Timing, water depth, fertilizer rates, and pest-control decisions vary by location, season, variety, and field conditions. This guide intentionally avoids one-size-fits-all application rates.</p></div>
+      </section>
+
+      <section class="view" id="view-glossary">
+        <div class="page-intro"><div><div class="eyebrow">IMPORTANT TERMS</div><h1>Agri <em>glossary</em></h1><p>Review common agriculture terms with short, student-friendly meanings.</p></div><div class="intro-bubble">Ａ</div></div>
+        <div class="glossary-search"><span>⌕</span><input type="search" id="glossarySearch" placeholder="Find a term or meaning..." /></div>
+        <div class="glossary-list" id="glossaryList"></div>
+      </section>
+
+      <section class="view" id="view-quiz">
+        <div class="page-intro"><div><div class="eyebrow">CHECK WHAT YOU KNOW</div><h1>Practice <em>quiz</em></h1><p>Answer short questions, get instant feedback, and review the explanations.</p></div><div class="intro-bubble">✍️</div></div>
+        <div class="quiz-layout">
+          <div class="panel quiz-setup" id="quizSetup"><div class="quiz-badge">✦ QUICK KNOWLEDGE CHECK</div><h2>Ready to test your knowledge?</h2><p>Choose a year level. Questions are shuffled each time you start.</p><label for="quizYear">Select year level</label><select id="quizYear"><option value="all">All year levels</option><option value="1">1st Year</option><option value="2">2nd Year</option><option value="3">3rd Year</option><option value="4">4th Year</option></select><div class="quiz-info"><span>📝 8 questions</span><span>⏱ No time limit</span><span>📖 With explanations</span></div><button class="btn btn-primary" id="startQuiz">Start quiz <span>→</span></button></div>
+          <div class="panel quiz-play hidden" id="quizPlay"><div class="quiz-progress-head"><span id="quizQuestionLabel">QUESTION 1 OF 8</span><span id="quizScoreLabel">Score: 0</span></div><div class="progress-track"><span id="quizProgressBar"></span></div><h2 id="quizQuestion"></h2><div class="option-list" id="quizOptions"></div><div class="quiz-feedback hidden" id="quizFeedback"></div><div class="quiz-controls"><button class="btn btn-quiet" id="quitQuiz">Exit quiz</button><button class="btn btn-primary" id="nextQuestion" disabled>Next question <span>→</span></button></div></div>
+          <div class="panel quiz-result hidden" id="quizResult"><div class="result-icon">🏆</div><div class="eyebrow">QUIZ COMPLETED</div><h2 id="resultTitle">Nice work!</h2><div class="result-score" id="resultScore">0/8</div><p id="resultMessage"></p><div class="result-actions"><button class="btn btn-primary" id="retryQuiz">Try again <span>↻</span></button><button class="btn btn-quiet" data-view="curriculum">Review lessons</button></div></div>
+          <aside class="quiz-aside"><div class="panel"><span class="aside-icon">🌿</span><h3>Learn from every answer.</h3><p>Use quiz explanations to identify what to review next. Your best score is saved on this device.</p></div><div class="panel mini-tip"><div class="eyebrow">STUDY TIP</div><strong>Understand, don't just memorize.</strong><p>Connect each term to a real crop, animal, farm activity, or field observation.</p></div></aside>
+        </div>
+      </section>
+
+      <footer class="global-footer">AgriLearn Hub <span>Independent student learning project · Not an official CHED website</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <article class="detail-modal"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-kicker" id="modalKicker">LESSON</div><h2 id="modalTitle"></h2><p class="modal-summary" id="modalSummary"></p><div class="modal-content" id="modalContent"></div><div class="modal-footer"><span class="read-status" id="modalStatus"></span><button class="btn btn-primary" id="completeLesson">Mark as complete <span>✓</span></button></div></article>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
